@@ -1,0 +1,84 @@
+@startuml d
+' --- 全局样式配置 ---
+skinparam defaultTextAlignment center
+skinparam RoundCorner 15
+skinparam Shadowing false
+skinparam Handwriting false
+skinparam dpi 300
+
+' 定义颜色样式类
+skinparam rectangle<<GreenLabel>> {
+    BackgroundColor #D5EAD5
+    BorderColor #A5CA9F
+    FontColor #2E5A2E
+    FontStyle bold
+}
+
+skinparam rectangle<<BlueFactor>> {
+    BackgroundColor #E3EFFB
+    BorderColor #B5CBE5
+}
+
+skinparam rectangle<<OrangeDesc>> {
+    BackgroundColor #FCD7B6
+    BorderColor #E5B592
+    RoundCorner 20
+}
+
+skinparam rectangle<<YellowCorr>> {
+    BackgroundColor #FDF6C5
+    BorderColor #E6DE9C
+    RoundCorner 15
+}
+
+' --- 绘图主体 ---
+title Ecological System Assessment\n
+
+' 1. 左侧布局 (BDS标签 + 因子虚线框)
+rectangle "BDS Model" as BDS <<GreenLabel>>
+
+rectangle "factors" as FactorsGroup #transparent {
+    skinparam rectangle {
+        BorderStyle<<FactorsGroup>> dashed
+    }
+    rectangle "total **B**iomass" as B <<BlueFactor>>
+    rectangle "species **D**iversity" as D <<BlueFactor>>
+    rectangle "**S**tability" as S <<BlueFactor>>
+}
+
+' 2. 中间布局 (描述性方框)
+rectangle "Summed biomass of each species" as Desc1 <<OrangeDesc>>
+rectangle "Shannon-Wiener diversity index" as Desc2 <<OrangeDesc>>
+
+' 3. 稳定性评估组 (包含子过程)
+rectangle " " as StabilityGroup #transparent {
+    skinparam rectangle {
+        BorderStyle<<StabilityGroup>> dashed
+    }
+    rectangle "Ecosystem stability assessment model" as Desc3 <<OrangeDesc>>
+    rectangle "Calculate the mean change in biomass share\nof each species in m years" as SubProcess #white
+    
+    Desc3 -down-> SubProcess : Change food supply condition
+}
+
+' 4. 右侧布局 (相关性说明)
+rectangle "positive\ncorrelation" as PosCorr <<YellowCorr>>
+rectangle "negative\ncorrelation" as NegCorr <<YellowCorr>>
+
+' --- 逻辑连接 ---
+B -right-> Desc1
+D -right-> Desc2
+S -right-> Desc3
+
+' --- 布局微调与括号模拟 ---
+' 使用隐藏线强制对齐
+BDS -[hidden]right- D
+Desc1 -[hidden]down- Desc2
+Desc2 -[hidden]down- StabilityGroup
+
+' 模拟大括号连接效果
+Desc1 -right-> PosCorr : "  }"
+Desc2 -right-> PosCorr : "  }"
+StabilityGroup -right-> NegCorr : "  }"
+
+@enduml

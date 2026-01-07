@@ -1,0 +1,63 @@
+@startuml sample
+
+!pragma encoding UTF-8
+skinparam dpi 300
+skinparam defaultFontName "Segoe UI"
+skinparam shadowing false
+skinparam RoundCorner 10
+
+skinparam activity {
+    BackgroundColor #F8FBFF
+    BorderColor #4A90E2
+    BarColor #4A90E2
+}
+skinparam partition {
+    BorderColor #AABBDD
+    BackgroundColor #F2F5FA
+}
+
+title Research Roadmap: Reliability Optimization of Mechanical Systems
+
+start
+
+partition "Phase 1: Foundation & Data" {
+    :Literature Review;
+    :Define Performance Constraints;
+    note right: Focus on Mechanical Design Principles
+    :Data Acquisition via Sensors;
+}
+
+partition "Phase 2: Modeling (Python/MatLab)" {
+    fork
+        :Physics-based Modeling;
+        note left: Using ODEs/PDEs
+    fork again
+        :Data-driven Modeling;
+        note right: Machine Learning Regression
+    end fork
+    :Model Fusion & Validation;
+}
+
+partition "Phase 3: Optimization (Lingo/Python)" {
+    :Define Objective Function;
+    note right
+        Maximize Reliability 
+        Minimize Weight
+    end note
+    :Apply Genetic Algorithm;
+    :Sensitivity Analysis;
+}
+
+partition "Phase 4: Validation & Output" {
+    if (Error < Threshold?) then (yes)
+        :Prototype Simulation;
+        :Write Research Paper;
+        note gold: Export to LaTeX format
+    else (no)
+        :Adjust Model Parameters;
+        detach
+    endif
+}
+
+stop
+@enduml

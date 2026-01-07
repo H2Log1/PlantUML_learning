@@ -1,0 +1,27 @@
+@startuml 1
+' 基础设置
+skinparam dpi 150
+
+title 科研技术路线图 (Technical Roadmap)
+
+start
+:文献综述与假设提取;
+
+:数据采集 (Sensors/Database);
+
+if (数据类型?) then (理论模型)
+  :公式推导与仿真;
+else (实验数据)
+  :机器学习模型训练;
+endif
+
+:模型融合与验证;
+
+if (误差满足要求?) then (是)
+  :撰写论文并导出 PDF;
+else (否)
+  :调整模型参数;
+endif
+
+stop
+@enduml

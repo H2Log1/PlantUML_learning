@@ -1,0 +1,17 @@
+@startmindmap 2
+' --- 全局配置 ---
+!pragma encoding UTF-8
+skinparam shadowing false
+
+*[#LightBlue] **2026 美赛备赛策略**
+** 基础阶段
+***[#OrangeRed] 学习 PlantUML 绘图
+*** 掌握 Python/MatLab 建模
+*** 熟悉 LaTeX 排版
+** 实战阶段
+*** 历年真题演练
+*** 论文模板准备
+-- 辅助工具
+--- LaTeX 排版
+--- Git 版本管理
+@endmindmap

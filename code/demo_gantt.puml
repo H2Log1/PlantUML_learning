@@ -1,0 +1,11 @@
+@startgantt 1 
+title 项目里程碑
+Project starts the 2026-01-07
+[任务1] lasts 10 days
+[任务1] is colored in #FFAAAA
+
+[任务2] starts 5 days after [任务1]'s end
+[任务2] lasts 15 days
+[任务2] is colored in #AAFFAA
+
+@endgantt
