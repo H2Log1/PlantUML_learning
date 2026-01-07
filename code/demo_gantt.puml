@@ -8,4 +8,8 @@ Project starts the 2026-01-07
 [任务2] lasts 15 days
 [任务2] is colored in #AAFFAA
 
+[任务3] starts 1 day after [任务2]'s end
+[任务3] lasts 20 days
+[任务3] is colored in #AAAFFF
+
 @endgantt
